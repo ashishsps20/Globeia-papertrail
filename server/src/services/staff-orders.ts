@@ -1,8 +1,8 @@
 import type { Order, PrismaClient } from '@prisma/client'
-import type { OrderCounts, OrderDetailsResponse, StaffOrder } from '../shared/staff.ts'
-import { HttpError } from './http-error.ts'
-import { classifyRisk, serviceDueDate, workingDaysSince } from './domain/dates.ts'
-import { normalizeEmail } from './normalization.ts'
+import type { OrderCounts, OrderDetailsResponse, StaffOrder } from '../../../shared/staff.ts'
+import { HttpError } from '../utils/http-error.ts'
+import { classifyRisk, serviceDueDate, workingDaysSince } from '../domain/dates.ts'
+import { normalizeEmail } from '../utils/normalization.ts'
 
 function duplicateKey(order: Order) {
   return JSON.stringify([normalizeEmail(order.email), order.service, order.receivedOn, order.neededBy])

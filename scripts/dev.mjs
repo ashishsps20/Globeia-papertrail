@@ -1,6 +1,6 @@
 import { spawn, spawnSync } from 'node:child_process'
-import { readConfig } from '../server/config.ts'
-import { ensureDatabaseFile } from '../server/database-file.ts'
+import { readConfig } from '../server/src/config/env.ts'
+import { ensureDatabaseFile } from '../server/src/config/database-file.ts'
 
 const node = process.execPath
 const typeFlags = ['--experimental-strip-types', '--disable-warning=ExperimentalWarning']
@@ -18,7 +18,7 @@ for (const args of [
 }
 
 const processes = [
-  spawn(node, [...typeFlags, '--watch', 'server/index.ts'], { env, stdio: 'inherit' }),
+  spawn(node, [...typeFlags, '--watch', 'server/src/server.ts'], { env, stdio: 'inherit' }),
   spawn(node, ['node_modules/vite/bin/vite.js', 'client', '--config', 'client/vite.config.ts'], { env, stdio: 'inherit' }),
 ]
 

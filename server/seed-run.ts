@@ -1,5 +1,5 @@
 import { PrismaClient } from '@prisma/client'
-import { readConfig } from './config.ts'
+import { readConfig } from './src/config/env.ts'
 import { seedOrders } from './seed.ts'
 
 const db = new PrismaClient({ datasourceUrl: readConfig().databaseUrl })

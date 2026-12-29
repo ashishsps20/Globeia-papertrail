@@ -6,3 +6,7 @@ export class HttpError extends Error {
     this.status = status
   }
 }
+
+export function trackingNotFound() {
+  return new HttpError(404, 'We could not find an order with that reference and email.')
+}

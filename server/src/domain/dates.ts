@@ -1,4 +1,4 @@
-import type { Risk, Service, Stage } from '../../shared/orders.ts'
+import type { Risk, Service, Stage } from '../../../shared/orders.ts'
 
 export const serviceTargets: Record<Service, number> = {
   POLICE_CERT: 10,

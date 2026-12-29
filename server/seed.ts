@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { type PrismaClient, Service, Stage } from '@prisma/client'
 import { z } from 'zod'
-import { normalizeEmail, normalizeReference } from './normalization.ts'
+import { normalizeEmail, normalizeReference } from './src/utils/normalization.ts'
 
 const sampleOrder = z.strictObject({
   reference: z.string().trim().min(1).transform(normalizeReference),

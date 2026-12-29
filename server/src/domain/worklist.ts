@@ -1,5 +1,5 @@
-import type { Stage } from '../../shared/orders.ts'
-import type { StaffOrder, WorklistEntry } from '../../shared/staff.ts'
+import type { Stage } from '../../../shared/orders.ts'
+import type { StaffOrder, WorklistEntry } from '../../../shared/staff.ts'
 
 export const WORKLIST_LIMIT = 10
 

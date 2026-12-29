@@ -3,8 +3,8 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { PrismaClient } from '@prisma/client'
-import { sqliteUrl } from '../config.ts'
-import { ensureDatabaseFile } from '../database-file.ts'
+import { sqliteUrl } from '../src/config/env.ts'
+import { ensureDatabaseFile } from '../src/config/database-file.ts'
 import { seedOrders } from '../seed.ts'
 
 export async function createTestDatabase() {

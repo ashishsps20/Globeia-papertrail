@@ -1,7 +1,7 @@
 import { PrismaClient } from '@prisma/client'
 import request from 'supertest'
 import { afterAll, expect, it } from 'vitest'
-import { createApp } from './app.ts'
+import { createApp } from '../src/app.ts'
 
 const db = new PrismaClient()
 afterAll(() => db.$disconnect())

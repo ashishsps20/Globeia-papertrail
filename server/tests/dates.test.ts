@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { readConfig } from '../config.ts'
-import { addWorkingDays, classifyRisk, serviceDueDate, workingDaysSince } from './dates.ts'
+import { readConfig } from '../src/config/env.ts'
+import { addWorkingDays, classifyRisk, serviceDueDate, workingDaysSince } from '../src/domain/dates.ts'
 
 describe('UTC business calendar', () => {
   it.each([

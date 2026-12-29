@@ -1,4 +1,4 @@
 {
   "extends": "./tsconfig.server.json",
-  "exclude": ["**/*.test.ts", "server/test"]
+  "exclude": ["**/*.test.ts", "server/tests"]
 }

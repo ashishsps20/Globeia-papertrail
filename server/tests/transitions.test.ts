@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { transitionOrder } from './transitions.ts'
+import { transitionOrder } from '../src/domain/transitions.ts'
 
 const onHold = { stage: 'ON_HOLD', heldFrom: 'DOCS_CHECKED', holdReason: null } as const
 

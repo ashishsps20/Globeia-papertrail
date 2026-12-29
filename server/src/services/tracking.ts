@@ -1,15 +1,9 @@
 import type { PrismaClient } from '@prisma/client'
-import { z } from 'zod'
-import { serviceLabels, type Stage } from '../shared/orders.ts'
-import type { TrackingResponse } from '../shared/tracking.ts'
-import { classifyRisk, serviceDueDate } from './domain/dates.ts'
-import { HttpError } from './http-error.ts'
-import { normalizeEmail, normalizeReference } from './normalization.ts'
-
-const trackingBody = z.strictObject({
-  reference: z.string().trim().min(1).max(100).transform(normalizeReference),
-  email: z.string().trim().max(254).transform(normalizeEmail).pipe(z.email()),
-})
+import { serviceLabels, type Stage } from '../../../shared/orders.ts'
+import type { TrackingResponse } from '../../../shared/tracking.ts'
+import { classifyRisk, serviceDueDate } from '../domain/dates.ts'
+import { trackingNotFound } from '../utils/http-error.ts'
+import type { TrackingLookup } from '../types/requests.ts'
 
 const customerMessages: Record<Stage, Pick<TrackingResponse, 'progress' | 'nextStep'>> = {
   RECEIVED: {
@@ -38,17 +32,12 @@ const customerMessages: Record<Stage, Pick<TrackingResponse, 'progress' | 'nextS
   },
 }
 
-const failedLookup = () => new HttpError(404, 'We could not find an order with that reference and email.')
-
-export async function trackOrder(db: PrismaClient, body: unknown, today: string): Promise<TrackingResponse> {
-  const result = trackingBody.safeParse(body)
-  if (!result.success) throw failedLookup()
-
+export async function trackOrder(db: PrismaClient, lookup: TrackingLookup, today: string): Promise<TrackingResponse> {
   const order = await db.order.findFirst({
-    where: { reference: result.data.reference, email: result.data.email },
+    where: lookup,
     select: { reference: true, service: true, stage: true, receivedOn: true },
   })
-  if (!order) throw failedLookup()
+  if (!order) throw trackingNotFound()
 
   const dueOn = serviceDueDate(order)
   const risk = classifyRisk(order.stage, dueOn, today)

@@ -1,8 +1,8 @@
 import request from 'supertest'
 import { afterAll, beforeAll, expect, it } from 'vitest'
-import type { WorklistResponse } from '../shared/staff.ts'
-import { createApp } from './app.ts'
-import { createTestDatabase } from './test/database.ts'
+import type { WorklistResponse } from '../../shared/staff.ts'
+import { createApp } from '../src/app.ts'
+import { createTestDatabase } from './database.ts'
 
 let fixture: Awaited<ReturnType<typeof createTestDatabase>>
 beforeAll(async () => { fixture = await createTestDatabase() }, 20_000)

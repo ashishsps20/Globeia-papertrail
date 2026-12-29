@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import type { StaffOrder } from '../../shared/staff.ts'
-import { rankWorklist } from './worklist.ts'
+import { rankWorklist } from '../src/domain/worklist.ts'
 
 function order(index: number, overrides: Partial<StaffOrder> = {}): StaffOrder {
   return {

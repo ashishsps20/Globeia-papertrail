@@ -1,9 +1,9 @@
 import request from 'supertest'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { createApp } from './app.ts'
-import { seedOrders } from './seed.ts'
-import { createTestDatabase } from './test/database.ts'
-import { normalStages } from '../shared/orders.ts'
+import { createApp } from '../src/app.ts'
+import { seedOrders } from '../seed.ts'
+import { createTestDatabase } from './database.ts'
+import { normalStages } from '../../shared/orders.ts'
 
 const today = '2027-01-11'
 const reference = 'PT-1003'
