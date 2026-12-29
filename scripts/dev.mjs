@@ -19,7 +19,7 @@ for (const args of [
 
 const processes = [
   spawn(node, [...typeFlags, '--watch', 'server/index.ts'], { env, stdio: 'inherit' }),
-  spawn(node, ['node_modules/vite/bin/vite.js'], { env, stdio: 'inherit' }),
+  spawn(node, ['node_modules/vite/bin/vite.js', 'client', '--config', 'client/vite.config.ts'], { env, stdio: 'inherit' }),
 ]
 
 function stop(code) {

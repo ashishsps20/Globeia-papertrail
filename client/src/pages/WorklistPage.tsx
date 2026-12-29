@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
-import { serviceLabels } from '../shared/orders'
-import type { WorklistResponse } from '../shared/staff'
-import { useApi } from './api'
-import { BusinessDate, LoadError, StageBadge } from './order-display'
-import { OrderDetails, useOrderPanel } from './OrderDetails'
+import { serviceLabels } from '../../../shared/orders'
+import type { WorklistResponse } from '../../../shared/staff'
+import { useApi } from '../hooks/useApi'
+import { BusinessDate, LoadError, StageBadge } from '../components/order-display'
+import { OrderDetails } from '../components/OrderDetails'
+import { useOrderPanel } from '../hooks/useOrderPanel'
 
 export function WorklistPage() {
   const panel = useOrderPanel()

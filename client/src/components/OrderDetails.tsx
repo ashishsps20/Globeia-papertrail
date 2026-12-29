@@ -1,11 +1,12 @@
 import { X } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { canResumeTo, nextNormalStage, type ActionRequest } from '../shared/actions'
-import { normalStages, serviceLabels, stageLabels } from '../shared/orders'
-import type { OrderDetailsResponse } from '../shared/staff'
-import { api, ApiError, useApi } from './api'
-import { formatDate, LoadError, OrderWarnings, RiskBadge, StageBadge } from './order-display'
+import { canResumeTo, nextNormalStage, type ActionRequest } from '../../../shared/actions'
+import { normalStages, serviceLabels, stageLabels } from '../../../shared/orders'
+import type { OrderDetailsResponse } from '../../../shared/staff'
+import { api, ApiError } from '../services/api'
+import { useApi } from '../hooks/useApi'
+import { formatDate } from '../utils/dates'
+import { LoadError, OrderWarnings, RiskBadge, StageBadge } from './order-display'
 
 const operatorKey = 'papertrail.operator'
 const eventLabels = { ADVANCE: 'Advanced', HOLD: 'Placed on hold', RESUME: 'Resumed' }
@@ -16,18 +17,6 @@ const auditTime = new Intl.DateTimeFormat('en-GB', {
 function storedOperator() {
   try { return localStorage.getItem(operatorKey) ?? '' }
   catch { return '' }
-}
-
-export function useOrderPanel() {
-  const [params, setParams] = useSearchParams()
-  const [revision, setRevision] = useState(0)
-  const reference = params.get('order')
-  const close = () => {
-    const updated = new URLSearchParams(params)
-    updated.delete('order')
-    setParams(updated, { replace: true })
-  }
-  return { reference, revision, close, refresh: () => setRevision(value => value + 1) }
 }
 
 export function OrderDetails({ reference, revision, close, refresh }: {

@@ -1,12 +1,14 @@
 import { ArrowDown, ArrowUp, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { OrderDetails, useOrderPanel } from './OrderDetails'
-import { riskLabels, risks, serviceLabels, services, stageLabels, stages } from '../shared/orders'
-import type { OrderCounts, OrdersResponse } from '../shared/staff'
-import { useApi } from './api'
-import { BusinessDate, formatDate, LoadError, OrderWarnings, RiskBadge, StageBadge } from './order-display'
-import { emptyFilters, filterOrders, type OrderFilters } from './order-filters'
+import { OrderDetails } from '../components/OrderDetails'
+import { useOrderPanel } from '../hooks/useOrderPanel'
+import { riskLabels, risks, serviceLabels, services, stageLabels, stages } from '../../../shared/orders'
+import type { OrderCounts, OrdersResponse } from '../../../shared/staff'
+import { useApi } from '../hooks/useApi'
+import { formatDate } from '../utils/dates'
+import { BusinessDate, LoadError, OrderWarnings, RiskBadge, StageBadge } from '../components/order-display'
+import { emptyFilters, filterOrders, type OrderFilters } from '../utils/order-filters'
 
 const summaries: { label: string; count: keyof OrderCounts; stage?: string; risk?: string }[] = [
   { label: 'Total', count: 'total' },

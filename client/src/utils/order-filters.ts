@@ -1,4 +1,4 @@
-import type { StaffOrder } from '../shared/staff.ts'
+import type { StaffOrder } from '../../../shared/staff.ts'
 
 export type OrderFilters = { stage: string; risk: string; service: string; search: string }
 export const emptyFilters: OrderFilters = { stage: '', risk: '', service: '', search: '' }

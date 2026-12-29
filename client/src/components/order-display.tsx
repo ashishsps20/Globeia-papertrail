@@ -1,21 +1,12 @@
 import { AlertTriangle, CalendarDays } from 'lucide-react'
-import { riskLabels, stageLabels, type Stage } from '../shared/orders'
-import type { StaffOrder } from '../shared/staff'
+import { riskLabels, stageLabels, type Stage } from '../../../shared/orders'
+import type { StaffOrder } from '../../../shared/staff'
 
-const dateFormat = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-})
-const businessDateFormat = new Intl.DateTimeFormat('en-GB', {
-  weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
-})
-
-export function formatDate(date: string) {
-  return dateFormat.format(new Date(date + 'T00:00:00Z'))
-}
+import { formatBusinessDate, formatDate } from '../utils/dates'
 
 export function BusinessDate({ today }: { today: string }) {
   return <p className="business-date"><CalendarDays size={16} aria-hidden="true" />
-    <span>Business date <strong>{businessDateFormat.format(new Date(today + 'T00:00:00Z'))}</strong></span>
+    <span>Business date <strong>{formatBusinessDate(today)}</strong></span>
   </p>
 }
 

@@ -1,9 +1,9 @@
 import { Files } from 'lucide-react'
 import { NavLink, Route, Routes } from 'react-router-dom'
 
-import { OrdersPage } from './OrdersPage'
-import { WorklistPage } from './WorklistPage'
-import { TrackPage } from './TrackPage'
+import { OrdersPage } from './pages/OrdersPage'
+import { WorklistPage } from './pages/WorklistPage'
+import { TrackPage } from './pages/TrackPage'
 
 export function App() {
   return <>

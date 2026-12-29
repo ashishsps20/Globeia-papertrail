@@ -3,7 +3,7 @@ import { afterAll, beforeAll, expect, it } from 'vitest'
 import { createApp } from './app.ts'
 import { createTestDatabase } from './test/database.ts'
 import type { OrdersResponse } from '../shared/staff.ts'
-import { emptyFilters, filterOrders } from '../client/order-filters.ts'
+import { emptyFilters, filterOrders } from '../client/src/utils/order-filters.ts'
 
 let fixture: Awaited<ReturnType<typeof createTestDatabase>>
 beforeAll(async () => { fixture = await createTestDatabase() }, 20_000)
