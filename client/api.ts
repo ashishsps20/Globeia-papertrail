@@ -18,28 +18,32 @@ export async function api<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export function useApi<T>(path: string, revision = 0) {
-  const [state, setState] = useState<{ path: string; data: T | null; error: string | null }>({
-    path, data: null, error: null,
+  const [state, setState] = useState<{ path: string; data: T | null; error: string | null; completed: string }>({
+    path, data: null, error: null, completed: '',
   })
   const [attempt, setAttempt] = useState(0)
+  const requestKey = JSON.stringify([path, revision, attempt])
 
   useEffect(() => {
     const controller = new AbortController()
-    setState(previous => ({ path, data: previous.path === path ? previous.data : null, error: null }))
     api<T>(path, { signal: controller.signal }).then(
-      data => { if (!controller.signal.aborted) setState({ path, data, error: null }) },
+      data => { if (!controller.signal.aborted) setState({ path, data, error: null, completed: requestKey }) },
       error => {
         if (!controller.signal.aborted) {
-          setState(previous => ({ ...previous, path, error: error instanceof Error ? error.message : 'Could not connect.' }))
+          setState(previous => ({
+            path, data: previous.path === path ? previous.data : null, completed: requestKey,
+            error: error instanceof Error ? error.message : 'Could not connect.',
+          }))
         }
       },
     )
     return () => controller.abort()
-  }, [path, revision, attempt])
+  }, [path, requestKey])
 
   return {
     data: state.path === path ? state.data : null,
-    error: state.path === path ? state.error : null,
+    error: state.completed === requestKey ? state.error : null,
+    pending: state.completed !== requestKey,
     retry: () => setAttempt(value => value + 1),
   }
 }

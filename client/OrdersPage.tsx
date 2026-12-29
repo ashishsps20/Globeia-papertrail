@@ -1,5 +1,7 @@
 import { ArrowDown, ArrowUp, Search } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { OrderDetails, useOrderPanel } from './OrderDetails'
 import { riskLabels, risks, serviceLabels, services, stageLabels, stages } from '../shared/orders'
 import type { OrderCounts, OrdersResponse } from '../shared/staff'
 import { useApi } from './api'
@@ -16,7 +18,8 @@ const summaries: { label: string; count: keyof OrderCounts; stage?: string; risk
 ]
 
 export function OrdersPage() {
-  const { data, error, retry } = useApi<OrdersResponse>('/api/orders')
+  const panel = useOrderPanel()
+  const { data, error, retry } = useApi<OrdersResponse>('/api/orders', panel.revision)
   const [filters, setFilters] = useState(emptyFilters)
   const [descending, setDescending] = useState(false)
   const orders = filterOrders(data?.orders ?? [], filters, descending)
@@ -64,7 +67,7 @@ export function OrdersPage() {
                   Service due <SortIcon size={14} aria-hidden="true" />
                 </button>
               </th>
-              <th scope="col">Risk</th>
+              <th scope="col">Risk</th><th scope="col">Details</th>
             </tr></thead>
             <tbody>{orders.map(order => <tr key={order.reference}>
               <th scope="row" className="reference">{order.reference}</th>
@@ -72,10 +75,12 @@ export function OrdersPage() {
               <td><StageBadge stage={order.stage} /></td>
               <td className="nowrap">{formatDate(order.dueOn)}</td>
               <td><RiskBadge order={order} /></td>
+              <td><Link className="details-link" aria-label={'View ' + order.reference} to={'?order=' + encodeURIComponent(order.reference)}>View order</Link></td>
             </tr>)}</tbody>
           </table>
         </div> : <p className="empty-state">No orders match these filters.</p>}
       </section>
     </>}
+    {panel.reference && <OrderDetails key={panel.reference} reference={panel.reference} revision={panel.revision} close={panel.close} refresh={panel.refresh} />}
   </>
 }

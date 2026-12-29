@@ -1,3 +1,4 @@
+import type { ActionRequest } from './actions.ts'
 import type { Risk, Service, Stage } from './orders.ts'
 
 export type StaffOrder = {
@@ -26,3 +27,23 @@ export type OrderCounts = {
 }
 
 export type OrdersResponse = { today: string; counts: OrderCounts; orders: StaffOrder[] }
+
+export type OrderDetailsResponse = {
+  today: string
+  order: StaffOrder & {
+    receivedOn: string
+    workingDaysInStage: number
+    heldFrom: Stage | null
+    holdReason: string | null
+    version: number
+  }
+  history: {
+    id: number
+    action: ActionRequest['action']
+    previousStage: Stage
+    nextStage: Stage
+    reason: string | null
+    operator: string
+    occurredAt: string
+  }[]
+}

@@ -1,6 +1,7 @@
 import type { Order, PrismaClient } from '@prisma/client'
-import type { OrderCounts, StaffOrder } from '../shared/staff.ts'
-import { classifyRisk, serviceDueDate } from './domain/dates.ts'
+import type { OrderCounts, OrderDetailsResponse, StaffOrder } from '../shared/staff.ts'
+import { HttpError } from './http-error.ts'
+import { classifyRisk, serviceDueDate, workingDaysSince } from './domain/dates.ts'
 import { normalizeEmail } from './normalization.ts'
 
 function duplicateKey(order: Order) {
@@ -40,4 +41,23 @@ export async function listStaffOrders(db: PrismaClient, today: string) {
     if (order.risk === 'ON_TRACK') counts.onTrack++
   }
   return { today, counts, orders }
+}
+
+export async function getStaffOrder(db: PrismaClient, reference: string, today: string): Promise<OrderDetailsResponse> {
+  const [orders, events] = await db.$transaction([
+    db.order.findMany(),
+    db.orderHistory.findMany({ where: { reference }, orderBy: [{ occurredAt: 'desc' }, { id: 'desc' }] }),
+  ])
+  const order = orders.find(item => item.reference === reference)
+  const summary = staffOrders(orders, today).find(item => item.reference === reference)
+  if (!order || !summary) throw new HttpError(404, 'Order not found.')
+
+  const { receivedOn, heldFrom, holdReason, version } = order
+  return {
+    today,
+    order: { ...summary, receivedOn, heldFrom, holdReason, version, workingDaysInStage: workingDaysSince(order.stageSince, today) },
+    history: events.map(({ id, action, previousStage, nextStage, reason, operator, occurredAt }) => ({
+      id, action, previousStage, nextStage, reason, operator, occurredAt: occurredAt.toISOString(),
+    })),
+  }
 }

@@ -57,3 +57,28 @@ thead { background: #eff4f3; }
 .notice-error { background: #fce6eb; color: #8b1831; }
 @media (max-width: 800px) { .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 440px) { .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.details-link { color: #176658; text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; font-weight: 650; }
+.order-dialog { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(100%, 35rem); max-width: 100%; height: 100dvh; max-height: 100%; color: #152a31; background: #fff; box-shadow: -1rem 0 4rem #152a3129; }
+.order-dialog::backdrop { background: #152a3166; }
+.dialog-header { position: sticky; top: 0; display: flex; align-items: start; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.4rem; background: #f5f7f6; border-bottom: 1px solid #d5e0e0; }
+.dialog-header h2 { font-size: 1.5rem; font-weight: 750; }
+.dialog-body { padding: 1.25rem 1.4rem; }
+.icon-button { padding: .45rem; min-width: 2.5rem; }
+.badge-row, .action-row { display: flex; gap: .55rem; flex-wrap: wrap; align-items: center; }
+.stage-progress { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; margin: 1rem 0; font-size: .75rem; color: #48616a; }
+.stage-progress li { padding-top: .4rem; border-top: 4px solid #d5e0e0; }
+.stage-progress li.reached { border-color: #529888; }
+.stage-progress li[aria-current] { color: #154c42; font-weight: 750; border-color: #176658; }
+.detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0; }
+.detail-grid dt { font-size: .8rem; color: #48616a; }
+.detail-grid dd { font-weight: 650; }
+.hold-info { padding: .65rem .8rem; border-radius: .35rem; color: #794400; background: #ffefd7; overflow-wrap: anywhere; }
+.detail-section { border-top: 1px solid #d5e0e0; padding-top: 1rem; margin-top: 1rem; }
+.detail-section h3 { font-size: 1.1rem; font-weight: 750; margin-bottom: .6rem; }
+.detail-section label { max-width: 100%; }
+.action-row, .hold-form { margin-top: .65rem; }
+.timeline { border-left: 2px solid #d5e0e0; padding-left: .85rem; margin-top: .65rem; font-size: .875rem; overflow-wrap: anywhere; }
+.timeline li + li { padding-top: .7rem; }
+.timeline li div, .time-note { color: #48616a; font-size: .8rem; }
+.time-note { margin-bottom: .5rem; }

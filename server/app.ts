@@ -1,6 +1,6 @@
 import type { PrismaClient } from '@prisma/client'
 import express, { type ErrorRequestHandler } from 'express'
-import { listStaffOrders } from './staff-orders.ts'
+import { getStaffOrder, listStaffOrders } from './staff-orders.ts'
 import { HttpError } from './http-error.ts'
 import { normalizeReference } from './normalization.ts'
 import { actionBody, applyOrderAction } from './order-actions.ts'
@@ -29,6 +29,11 @@ export function createApp(db: PrismaClient, today: string) {
 
   app.get('/api/orders', async (_request, response) => {
     response.json(await listStaffOrders(db, today))
+  })
+
+  app.get('/api/orders/:reference', async (request, response) => {
+    const reference = normalizeReference(request.params.reference)
+    response.json(await getStaffOrder(db, reference, today))
   })
 
   app.post('/api/orders/:reference/actions', async (request, response) => {
