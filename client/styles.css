@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+:root { color: #152a31; background: #f5f7f6; font-family: system-ui, sans-serif; }
+.site-header { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2.5rem; padding: 1rem max(1rem, calc((100% - 76rem) / 2)); background: #152a31; color: #fff; }
+.brand, nav { display: flex; align-items: center; gap: .65rem; }
+.brand { font-size: 1.125rem; font-weight: 750; }
+nav { flex-wrap: wrap; }
+nav a { padding: .4rem .65rem; border-radius: .35rem; color: #d5e2e2; }
+nav a.active { color: white; background: #305057; }
+main { max-width: 78rem; margin: auto; padding: 2rem 1rem; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.35rem); font-weight: 750; }
+:focus-visible { outline: 3px solid #158071; outline-offset: 3px; }
