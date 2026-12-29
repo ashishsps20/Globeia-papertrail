@@ -1,7 +1,7 @@
 import request from 'supertest'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { createApp } from '../src/app.ts'
-import { seedOrders } from '../seed.ts'
+import { seedOrders } from '../prisma/seed.ts'
 import { createTestDatabase } from './database.ts'
 import { normalStages } from '../../shared/orders.ts'
 

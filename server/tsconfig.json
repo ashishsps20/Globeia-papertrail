@@ -5,8 +5,8 @@
     "strict": true,
     "skipLibCheck": true,
     "rewriteRelativeImportExtensions": true,
-    "outDir": "dist/api",
-    "rootDir": "."
+    "outDir": "dist",
+    "rootDir": ".."
   },
-  "include": ["server", "shared"]
+  "include": ["src", "tests", "prisma", "../shared", "vitest.config.ts"]
 }

@@ -1,25 +1,33 @@
-import { spawn, spawnSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
+import { seedOrders } from '../server/prisma/seed.ts'
+import { createDatabase } from '../server/src/config/database.ts'
 import { readConfig } from '../server/src/config/env.ts'
-import { ensureDatabaseFile } from '../server/src/config/database-file.ts'
+import { migrateDatabase } from '../server/src/config/migrations.ts'
+import { projectRoot, serverRoot } from '../server/src/config/paths.ts'
 
-const node = process.execPath
-const typeFlags = ['--experimental-strip-types', '--disable-warning=ExperimentalWarning']
-const { databasePath, databaseUrl } = readConfig()
-const env = { ...process.env, DATABASE_URL: databaseUrl }
-await ensureDatabaseFile(databasePath)
-
-for (const args of [
-  ['node_modules/prisma/build/index.js', 'migrate', 'deploy'],
-  [...typeFlags, 'server/seed-run.ts'],
-]) {
-  const result = spawnSync(node, args, { env, stdio: 'inherit' })
-  if (result.error) throw result.error
-  if (result.status !== 0) process.exit(result.status ?? 1)
+const { databasePath, databaseUrl, port } = readConfig()
+await migrateDatabase(databasePath)
+const db = createDatabase(databaseUrl)
+try {
+  await seedOrders(db)
+  console.log('Sample orders ready.')
+} finally {
+  await db.$disconnect()
 }
 
+const clientRoot = join(projectRoot, 'client')
+const clientRequire = createRequire(join(clientRoot, 'package.json'))
+const vite = join(dirname(clientRequire.resolve('vite/package.json')), 'bin', 'vite.js')
+const { DATABASE_URL: _databaseUrl, APP_TODAY: _businessDate, ...clientEnv } = process.env
 const processes = [
-  spawn(node, [...typeFlags, '--watch', 'server/src/server.ts'], { env, stdio: 'inherit' }),
-  spawn(node, ['node_modules/vite/bin/vite.js', 'client', '--config', 'client/vite.config.ts'], { env, stdio: 'inherit' }),
+  spawn(process.execPath, ['--experimental-strip-types', '--disable-warning=ExperimentalWarning', '--watch', 'src/server.ts'], {
+    cwd: serverRoot, stdio: 'inherit',
+  }),
+  spawn(process.execPath, [vite], {
+    cwd: clientRoot, env: { ...clientEnv, API_PORT: String(port) }, stdio: 'inherit',
+  }),
 ]
 
 function stop(code) {
@@ -28,7 +36,7 @@ function stop(code) {
 }
 
 for (const child of processes) {
-  child.on('exit', code => stop(code ?? 0))
+  child.on('exit', code => stop(code ?? process.exitCode ?? 0))
   child.on('error', error => {
     console.error(error.message)
     stop(1)

@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, expect, it } from 'vitest'
-import { seedOrders } from '../seed.ts'
+import { seedOrders } from '../prisma/seed.ts'
 import { createTestDatabase } from './database.ts'
 
 let fixture: Awaited<ReturnType<typeof createTestDatabase>>

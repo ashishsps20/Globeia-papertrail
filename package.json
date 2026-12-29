@@ -3,32 +3,19 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "engines": {
     "node": "^22.14.0",
     "npm": "^10.9.2"
   },
   "scripts": {
-    "dev": "node --experimental-strip-types --disable-warning=ExperimentalWarning --env-file-if-exists=.env scripts/dev.mjs",
-    "typecheck": "npm run typecheck --workspace @papertrail/client && tsc -p tsconfig.server.json --noEmit",
-    "build": "npm run typecheck && npm run build --workspace @papertrail/client && tsc -p tsconfig.build.json",
-    "test": "vitest run",
-    "postinstall": "prisma generate"
-  },
-  "dependencies": {
-    "@prisma/client": "6.19.3",
-    "express": "5.2.1",
-    "zod": "4.4.3"
-  },
-  "devDependencies": {
-    "@types/express": "5.0.6",
-    "@types/node": "22.15.3",
-    "@types/supertest": "7.2.1",
-    "prisma": "6.19.3",
-    "supertest": "7.2.2",
-    "typescript": "5.9.3",
-    "vitest": "3.2.7"
-  },
-  "workspaces": [
-    "client"
-  ]
+    "postinstall": "npm run db:generate --workspace @papertrail/server",
+    "dev": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/dev.mjs",
+    "test": "npm test --workspace @papertrail/server --",
+    "typecheck": "npm run typecheck --workspaces",
+    "build": "npm run typecheck && npm run build --workspaces"
+  }
 }
