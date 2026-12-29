@@ -1,6 +1,7 @@
 import type { PrismaClient } from '@prisma/client'
 import express, { type ErrorRequestHandler } from 'express'
 import { getStaffOrder, listStaffOrders } from './staff-orders.ts'
+import { rankWorklist, WORKLIST_LIMIT } from './domain/worklist.ts'
 import { HttpError } from './http-error.ts'
 import { normalizeReference } from './normalization.ts'
 import { actionBody, applyOrderAction } from './order-actions.ts'
@@ -29,6 +30,11 @@ export function createApp(db: PrismaClient, today: string) {
 
   app.get('/api/orders', async (_request, response) => {
     response.json(await listStaffOrders(db, today))
+  })
+
+  app.get('/api/worklist', async (_request, response) => {
+    const { orders, counts } = await listStaffOrders(db, today)
+    response.json({ today, limit: WORKLIST_LIMIT, openCount: counts.open, entries: rankWorklist(orders) })
   })
 
   app.get('/api/orders/:reference', async (request, response) => {

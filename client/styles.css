@@ -82,3 +82,8 @@ thead { background: #eff4f3; }
 .timeline li + li { padding-top: .7rem; }
 .timeline li div, .time-note { color: #48616a; font-size: .8rem; }
 .time-note { margin-bottom: .5rem; }
+
+.selection-guide { margin-bottom: 1rem; padding: .7rem .9rem; border: 1px solid #d5e0e0; border-radius: .5rem; background: #f0f5f3; }
+.selection-guide summary { width: fit-content; cursor: pointer; font-weight: 650; }
+.selection-guide p { max-width: 72ch; margin-top: .55rem; color: #48616a; font-size: .875rem; }
+.worklist-count { padding-top: .65rem; }

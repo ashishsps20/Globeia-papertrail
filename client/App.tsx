@@ -2,6 +2,7 @@ import { Files } from 'lucide-react'
 import { NavLink, Route, Routes } from 'react-router-dom'
 
 import { OrdersPage } from './OrdersPage'
+import { WorklistPage } from './WorklistPage'
 
 export function App() {
   return <>
@@ -16,7 +17,7 @@ export function App() {
     <main>
       <Routes>
         <Route path="/" element={<OrdersPage />} />
-        <Route path="/worklist" element={<h1>Today’s worklist</h1>} />
+        <Route path="/worklist" element={<WorklistPage />} />
         <Route path="/track" element={<h1>Track an order</h1>} />
         <Route path="*" element={<h1>Page not found</h1>} />
       </Routes>

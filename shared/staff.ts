@@ -47,3 +47,17 @@ export type OrderDetailsResponse = {
     occurredAt: string
   }[]
 }
+
+export type WorklistEntry = {
+  order: StaffOrder
+  deadline: string
+  reason: string
+  nextAction: string
+}
+
+export type WorklistResponse = {
+  today: string
+  limit: number
+  openCount: number
+  entries: WorklistEntry[]
+}
