@@ -8,22 +8,30 @@
     "npm": "^10.9.2"
   },
   "scripts": {
-    "dev": "vite",
-    "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && vite build"
+    "dev": "node --env-file-if-exists=.env scripts/dev.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "build": "npm run typecheck && vite build && tsc -p tsconfig.build.json",
+    "test": "vitest run"
   },
   "dependencies": {
+    "express": "5.2.1",
     "lucide-react": "0.545.0",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "react-router-dom": "7.18.8"
+    "react-router-dom": "7.18.8",
+    "zod": "4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.1.11",
+    "@types/express": "5.0.6",
+    "@types/node": "22.15.3",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
+    "@types/supertest": "7.2.1",
+    "supertest": "7.2.2",
     "tailwindcss": "4.1.11",
     "typescript": "5.9.3",
-    "vite": "6.3.5"
+    "vite": "6.3.5",
+    "vitest": "3.2.7"
   }
 }
