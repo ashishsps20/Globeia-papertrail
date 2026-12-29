@@ -1,8 +1,7 @@
 import type { PrismaClient } from '@prisma/client'
 import type { Request, Response } from 'express'
-import { rankWorklist, WORKLIST_LIMIT } from '../domain/worklist.ts'
 import { applyOrderAction } from '../services/order-actions.ts'
-import { getStaffOrder, listStaffOrders } from '../services/staff-orders.ts'
+import { getStaffOrder, getWorklist, listStaffOrders } from '../services/staff-orders.ts'
 import { trackOrder } from '../services/tracking.ts'
 import type { ActionLocals, OrderParams, TrackingLocals } from '../types/requests.ts'
 import { normalizeReference } from '../utils/normalization.ts'
@@ -24,8 +23,7 @@ export function createApiController(db: PrismaClient, today: string) {
       response.json(await applyOrderAction(db, reference, response.locals.orderAction, today))
     },
     async worklist(_request: Request, response: Response) {
-      const { orders, counts } = await listStaffOrders(db, today)
-      response.json({ today, limit: WORKLIST_LIMIT, openCount: counts.open, entries: rankWorklist(orders) })
+      response.json(await getWorklist(db, today))
     },
     async track(_request: Request, response: Response<unknown, TrackingLocals>) {
       response.json(await trackOrder(db, response.locals.trackingLookup, today))
