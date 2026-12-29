@@ -3,6 +3,7 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 
 import { OrdersPage } from './OrdersPage'
 import { WorklistPage } from './WorklistPage'
+import { TrackPage } from './TrackPage'
 
 export function App() {
   return <>
@@ -18,7 +19,7 @@ export function App() {
       <Routes>
         <Route path="/" element={<OrdersPage />} />
         <Route path="/worklist" element={<WorklistPage />} />
-        <Route path="/track" element={<h1>Track an order</h1>} />
+        <Route path="/track" element={<TrackPage />} />
         <Route path="*" element={<h1>Page not found</h1>} />
       </Routes>
     </main>

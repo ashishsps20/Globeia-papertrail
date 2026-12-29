@@ -87,3 +87,12 @@ thead { background: #eff4f3; }
 .selection-guide summary { width: fit-content; cursor: pointer; font-weight: 650; }
 .selection-guide p { max-width: 72ch; margin-top: .55rem; color: #48616a; font-size: .875rem; }
 .worklist-count { padding-top: .65rem; }
+
+.tracking-layout { max-width: 32rem; margin: 1.4rem auto; }
+.tracking-layout .page-heading { margin-bottom: .45rem; }
+.tracking-form, .tracking-result { padding: 1.2rem; margin: 1.1rem 0; }
+.tracking-form { display: grid; gap: .85rem; }
+.tracking-form .button { justify-self: start; }
+.tracking-result h2 { margin-bottom: .55rem; font-size: 1.15rem; font-weight: 750; }
+.tracking-steps { display: grid; gap: .75rem; margin-top: .85rem; }
+.tracking-steps dt { color: #48616a; font-size: .8rem; font-weight: 650; }
