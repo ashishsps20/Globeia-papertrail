@@ -4,7 +4,7 @@ PaperTrail helps document operations staff find overdue orders, choose what to w
 
 ## Run locally
 
-Use Node.js **22.14.0** and npm **10.9.2**. From the repository root on Windows or Unix, run:
+Use Node.js **22.14.0** and npm **10.9.2**. Run these commands from the repository root on Windows or Unix.
 
 ```sh
 npm ci
@@ -12,7 +12,7 @@ npm test
 npm run dev
 ```
 
-`npm ci` generates Prisma Client. The test suite runs once against disposable SQLite databases. Development startup applies the committed migrations, imports any missing sample references, and starts Vite and Express. Existing orders and history survive restart.
+`npm ci` generates Prisma Client. The test suite runs once against disposable SQLite databases. Development startup applies the committed migrations, imports any missing sample references, and starts Vite and Express. Existing orders and history survive restart. npm workspaces install both applications using the root lockfile.
 
 | Page | Local URL |
 | --- | --- |
@@ -38,16 +38,22 @@ Rank open orders by the earlier of their service due date and requested customer
 
 An order blocked by an outside party can take a slot every day while staff wait for a response. I would ask the lead when that order becomes actionable again and what evidence they use to set a follow-up date.
 
+## Project layout
+
+- [client](client) is the React and Vite workspace. Pages, reusable components, hooks, the API client, and helpers are in [client/src](client/src). The Vite proxy uses the configured API port.
+- [server](server) is the Express workspace. [server/src/app.ts](server/src/app.ts) wires up the app and [server/src/server.ts](server/src/server.ts) starts it. Routes connect validation middleware to controllers, controllers call services, and pure business rules live in the domain directory.
+- [server/prisma](server/prisma) contains the schema, migrations, and idempotent seed. [server/tests](server/tests) contains the Vitest and Supertest suites. Shared public and staff contracts live in [shared](shared).
+
 ## Code and checks
 
 | File | What to look for |
 | --- | --- |
-| [server/domain/dates.ts](server/domain/dates.ts) | UTC business days and service targets |
-| [server/order-actions.ts](server/order-actions.ts) | Zod action schemas and the atomic Prisma write |
-| [server/domain/transitions.ts](server/domain/transitions.ts) | Allowed stage transitions |
-| [server/domain/worklist.ts](server/domain/worklist.ts) | Ranking, reasons, and next actions |
-| [server/tracking.ts](server/tracking.ts) | Customer response allowlist |
-| [prisma/schema.prisma](prisma/schema.prisma) | Orders and audit history |
+| [server/src/domain/dates.ts](server/src/domain/dates.ts) | UTC business days and service targets |
+| [server/src/validators/order-actions.ts](server/src/validators/order-actions.ts) and [server/src/services/order-actions.ts](server/src/services/order-actions.ts) | Zod action schemas and the atomic Prisma write |
+| [server/src/domain/transitions.ts](server/src/domain/transitions.ts) | Allowed stage transitions |
+| [server/src/domain/worklist.ts](server/src/domain/worklist.ts) | Ranking, reasons, and next actions |
+| [server/src/services/tracking.ts](server/src/services/tracking.ts) | Customer response allowlist |
+| [server/prisma/schema.prisma](server/prisma/schema.prisma) | Orders and audit history |
 | [HANDOFF.md](HANDOFF.md) | TypeScript walkthrough, practice change, and demo outline |
 
-Run `npm run typecheck` for both TypeScript projects and `npm run build` to compile the client and server into `dist/`. Vitest covers the calendar and transition rules. Supertest exercises the real routes against migrated and seeded temporary databases, including exact sample ranks, stale writes, audit rollback, and the customer response shape.
+Run `npm run typecheck` for both TypeScript projects and `npm run build` to compile the client and server into `client/dist/` and `server/dist/`. Vitest covers the calendar and transition rules. Supertest exercises the real routes against migrated and seeded temporary databases, including exact sample ranks, stale writes, audit rollback, and the customer response shape.
