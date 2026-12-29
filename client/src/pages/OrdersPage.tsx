@@ -46,18 +46,18 @@ export function OrdersPage() {
             <span><Search size={17} aria-hidden="true" /><input type="search" placeholder="Reference or customer"
               value={filters.search} onChange={event => setFilter('search', event.target.value)} /></span>
           </label>
-          <label>Stage<select value={filters.stage} onChange={event => setFilter('stage', event.target.value)}>
+          <div className="filter-field"><label htmlFor="stage-filter">Stage</label><select id="stage-filter" value={filters.stage} onChange={event => setFilter('stage', event.target.value)}>
             <option value="">All stages</option><option value="OPEN">All open stages</option>
             {stages.map(stage => <option key={stage} value={stage}>{stageLabels[stage]}</option>)}
-          </select></label>
-          <label>Risk<select value={filters.risk} onChange={event => setFilter('risk', event.target.value)}>
+          </select></div>
+          <div className="filter-field"><label htmlFor="risk-filter">Risk</label><select id="risk-filter" value={filters.risk} onChange={event => setFilter('risk', event.target.value)}>
             <option value="">All risk levels</option>
             {risks.map(risk => <option key={risk} value={risk}>{riskLabels[risk]}</option>)}
-          </select></label>
-          <label>Service<select value={filters.service} onChange={event => setFilter('service', event.target.value)}>
+          </select></div>
+          <div className="filter-field"><label htmlFor="service-filter">Service</label><select id="service-filter" value={filters.service} onChange={event => setFilter('service', event.target.value)}>
             <option value="">All services</option>
             {services.map(service => <option key={service} value={service}>{serviceLabels[service]}</option>)}
-          </select></label>
+          </select></div>
           <button type="button" className="button" onClick={() => { setFilters(emptyFilters); setDescending(false) }}>Clear filters</button>
         </div>
         <p className="result-count" role="status">{orders.length} of {data.counts.total} orders</p>
