@@ -1,0 +1,28 @@
+import type { Risk, Service, Stage } from './orders.ts'
+
+export type StaffOrder = {
+  reference: string
+  customerName: string
+  service: Service
+  stage: Stage
+  stageSince: string
+  neededBy: string | null
+  dueOn: string
+  risk: Risk
+  dueToday: boolean
+  possibleDuplicate: boolean
+  missingHoldReason: boolean
+  earlyCustomerDeadline: boolean
+}
+
+export type OrderCounts = {
+  total: number
+  open: number
+  late: number
+  atRisk: number
+  onTrack: number
+  onHold: number
+  delivered: number
+}
+
+export type OrdersResponse = { today: string; counts: OrderCounts; orders: StaffOrder[] }
