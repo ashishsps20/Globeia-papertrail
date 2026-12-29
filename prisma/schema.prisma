@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Service {
+  POLICE_CERT
+  APOSTILLE
+  FINGERPRINT
+}
+
+enum Stage {
+  RECEIVED
+  DOCS_CHECKED
+  SUBMITTED
+  ISSUED
+  DELIVERED
+  ON_HOLD
+}
+
+enum OrderAction {
+  ADVANCE
+  HOLD
+  RESUME
+}
+
+model Order {
+  reference    String         @id
+  customerName String
+  email        String
+  service      Service
+  receivedOn   String
+  stage        Stage
+  stageSince   String
+  neededBy     String?
+  heldFrom     Stage?
+  holdReason   String?
+  version      Int            @default(0)
+  history      OrderHistory[]
+}
+
+model OrderHistory {
+  id            Int         @id @default(autoincrement())
+  reference     String
+  order         Order       @relation(fields: [reference], references: [reference])
+  action        OrderAction
+  previousStage Stage
+  nextStage     Stage
+  reason        String?
+  operator      String
+  occurredAt    DateTime    @default(now())
+
+  @@index([reference, occurredAt, id])
+}

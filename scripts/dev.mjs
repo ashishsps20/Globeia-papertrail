@@ -1,8 +1,25 @@
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
+import { readConfig } from '../server/config.ts'
+import { ensureDatabaseFile } from '../server/database-file.ts'
+
+const node = process.execPath
+const typeFlags = ['--experimental-strip-types', '--disable-warning=ExperimentalWarning']
+const { databasePath, databaseUrl } = readConfig()
+const env = { ...process.env, DATABASE_URL: databaseUrl }
+await ensureDatabaseFile(databasePath)
+
+for (const args of [
+  ['node_modules/prisma/build/index.js', 'migrate', 'deploy'],
+  [...typeFlags, 'server/seed-run.ts'],
+]) {
+  const result = spawnSync(node, args, { env, stdio: 'inherit' })
+  if (result.error) throw result.error
+  if (result.status !== 0) process.exit(result.status ?? 1)
+}
 
 const processes = [
-  spawn(process.execPath, ['--experimental-strip-types', '--disable-warning=ExperimentalWarning', '--watch', 'server/index.ts'], { stdio: 'inherit' }),
-  spawn(process.execPath, ['node_modules/vite/bin/vite.js'], { stdio: 'inherit' }),
+  spawn(node, [...typeFlags, '--watch', 'server/index.ts'], { env, stdio: 'inherit' }),
+  spawn(node, ['node_modules/vite/bin/vite.js'], { env, stdio: 'inherit' }),
 ]
 
 function stop(code) {
