@@ -1,6 +1,14 @@
+import type { PrismaClient } from '@prisma/client'
 import express, { type ErrorRequestHandler } from 'express'
+import { HttpError } from './http-error.ts'
+import { normalizeReference } from './normalization.ts'
+import { actionBody, applyOrderAction } from './order-actions.ts'
 
 const handleError: ErrorRequestHandler = (error, _request, response, _next) => {
+  if (error instanceof HttpError) {
+    response.status(error.status).json({ error: error.message })
+    return
+  }
   if (error.type === 'entity.parse.failed' || error.type === 'entity.too.large') {
     response.status(400).json({ error: 'Send a valid JSON request.' })
     return
@@ -8,7 +16,7 @@ const handleError: ErrorRequestHandler = (error, _request, response, _next) => {
   response.status(500).json({ error: 'Something went wrong. Please try again.' })
 }
 
-export function createApp() {
+export function createApp(db: PrismaClient, today: string) {
   const app = express()
   app.disable('x-powered-by')
   app.use('/api', (_request, response, next) => {
@@ -17,6 +25,19 @@ export function createApp() {
   })
   app.use(express.json({ limit: '16kb' }))
   app.get('/api/health', (_request, response) => { response.json({ status: 'ok' }) })
+
+  app.post('/api/orders/:reference/actions', async (request, response) => {
+    const parsed = actionBody.safeParse(request.body)
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0]
+      const message = issue.code === 'too_small' && (issue.path[0] === 'operator' || issue.path[0] === 'reason')
+        ? issue.message : 'Send a valid action, operator, version and a reason for a hold.'
+      throw new HttpError(400, message)
+    }
+    const reference = normalizeReference(request.params.reference)
+    response.json(await applyOrderAction(db, reference, parsed.data, today))
+  })
+
   app.use('/api', (_request, response) => {
     response.status(404).json({ error: 'Route not found.' })
   })
