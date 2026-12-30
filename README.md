@@ -272,7 +272,9 @@ I checked the supplied data and confirmed that it contains 12 total orders. [Ash
 
 ## Demo video
 
-**3–5 minute demonstration.** [Ashish to add the shareable video URL.] The 4-minute 30-second local export is in `Presentation/PaperTrail.mp4` in the working copy. See the [walkthrough outline](HANDOFF.md#four-minute-recording-outline) for the demo sequence.
+
+https://github.com/user-attachments/assets/b4ddc3f0-15dc-4aa2-be35-77ef01f753b6
+
 
 ## Author
 
