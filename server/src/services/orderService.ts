@@ -1,6 +1,5 @@
 import type { Order, PrismaClient } from '@prisma/client'
-import type { OrderCounts, OrderDetailsResponse, StaffOrder, WorklistResponse } from '../types/staff.ts'
-import { rankWorklist, WORKLIST_LIMIT } from '../utils/priority.ts'
+import type { OrderCounts, OrderDetailsResponse, StaffOrder } from '../types/staff.ts'
 import { HttpError } from '../utils/http-error.ts'
 import { classifyRisk, serviceDueDate, workingDaysSince } from '../utils/businessDays.ts'
 import { normalizeEmail } from '../utils/normalization.ts'
@@ -61,9 +60,4 @@ export async function getStaffOrder(db: PrismaClient, reference: string, today: 
       id, action, previousStage, nextStage, reason, operator, occurredAt: occurredAt.toISOString(),
     })),
   }
-}
-
-export async function getWorklist(db: PrismaClient, today: string): Promise<WorklistResponse> {
-  const { orders, counts } = await listStaffOrders(db, today)
-  return { today, limit: WORKLIST_LIMIT, openCount: counts.open, entries: rankWorklist(orders) }
 }

@@ -1,6 +1,6 @@
 import type { PrismaClient } from '@prisma/client'
 import express from 'express'
-import { handleError, noStore } from './middlewares/http.ts'
+import { handleError, noStore } from './middlewares/errorHandler.ts'
 import { createApiRouter } from './routes/api.ts'
 
 export function createApp(db: PrismaClient, today: string) {
