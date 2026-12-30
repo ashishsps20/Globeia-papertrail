@@ -4,15 +4,35 @@ PaperTrail helps document operations staff find overdue orders, choose what to w
 
 ## Run locally
 
-Use Node.js **22.14.0** and npm **10.9.2**. Run these commands from the repository root on Windows or Unix.
+Use Node.js **22.14.0** and npm **10.9.2**. From the repository root, run these commands on Windows or Unix.
 
 ```sh
-npm ci
-npm test
+node scripts/setup.mjs
+node scripts/test.mjs
+node scripts/dev.mjs
+```
+
+Setup uses `npm ci` in each application, generates Prisma Client in the server, applies migrations, and imports missing sample references. Existing orders and history survive restart.
+
+### Run the applications independently
+
+In one terminal, start the API.
+
+```sh
+cd server
+npm install
 npm run dev
 ```
 
-`npm ci` generates Prisma Client. The test suite runs once against disposable SQLite databases. Development startup applies the committed migrations, imports any missing sample references, and starts Vite and Express. Existing orders and history survive restart. npm workspaces install both applications using the root lockfile.
+In a second terminal, start the client.
+
+```sh
+cd client
+npm install
+npm run dev
+```
+
+The server prepares the database on startup. Its `npm start` script runs the compiled backend after `npm run build`.
 
 | Page | Local URL |
 | --- | --- |
@@ -23,7 +43,7 @@ npm run dev
 
 Try **PT-1003** with **mei.tanaka@example.com** on the tracking page. Use **PT-1004** with **lucas.pereira@example.com** to see the generic paused message.
 
-No environment setup is required. Optional overrides are listed in [.env.example](.env.example). Set `APP_TODAY` to a valid YYYY-MM-DD business date or leave it at **2027-01-11**. The API listens on loopback and Vite proxies `/api` to it. The default database is `data/papertrail.db`. An optional SQLite `DATABASE_URL` can use an absolute `file:` path or a path relative to the repository root.
+No environment setup is required. You can put optional overrides in `server/.env`. Optional overrides are listed in [server/.env.example](server/.env.example). Set `APP_TODAY` to a valid YYYY-MM-DD business date or leave it at **2027-01-11**. The API listens on loopback and Vite proxies `/api` to it. The default database is `data/papertrail.db`. The server also reads any existing root `.env` for compatibility. If you change `API_PORT` while running the client independently, set the same port in the client terminal for the Vite proxy. An optional SQLite `DATABASE_URL` can use an absolute `file:` path or a path relative to the repository root.
 
 ## How orders work
 
@@ -40,20 +60,20 @@ An order blocked by an outside party can take a slot every day while staff wait 
 
 ## Project layout
 
-- [client](client) is the React and Vite workspace. Pages, reusable components, hooks, the API client, and helpers are in [client/src](client/src). The Vite proxy uses the configured API port.
-- [server](server) is the Express workspace. [server/src/app.ts](server/src/app.ts) wires up the app and [server/src/server.ts](server/src/server.ts) starts it. Routes connect validation middleware to controllers, controllers call services, and pure business rules live in the domain directory.
-- [server/prisma](server/prisma) contains the schema, migrations, and idempotent seed. [server/tests](server/tests) contains the Vitest and Supertest suites. Shared public and staff contracts live in [shared](shared).
+- [client](client) owns the React and Vite app, frontend response types, and client tests. Its `package.json` and `package-lock.json` govern the independent install.
+- [server](server) owns the Express API, Prisma, SQLite access, and backend tests. Routes connect validators and middleware to controllers that call services. Pure business rules live in `server/src/utils`.
+- [data](data) holds the original sample and the ignored development database. [scripts](scripts) contains the root launchers, which use only Node.js built-ins.
 
 ## Code and checks
 
 | File | What to look for |
 | --- | --- |
-| [server/src/domain/dates.ts](server/src/domain/dates.ts) | UTC business days and service targets |
-| [server/src/validators/order-actions.ts](server/src/validators/order-actions.ts) and [server/src/services/order-actions.ts](server/src/services/order-actions.ts) | Zod action schemas and the atomic Prisma write |
-| [server/src/domain/transitions.ts](server/src/domain/transitions.ts) | Allowed stage transitions |
-| [server/src/domain/worklist.ts](server/src/domain/worklist.ts) | Ranking, reasons, and next actions |
-| [server/src/services/tracking.ts](server/src/services/tracking.ts) | Customer response allowlist |
+| [server/src/utils/businessDays.ts](server/src/utils/businessDays.ts) | UTC business days and service targets |
+| [server/src/validators/orderValidator.ts](server/src/validators/orderValidator.ts) and [server/src/services/orderActions.ts](server/src/services/orderActions.ts) | Zod action schemas and the atomic Prisma write |
+| [server/src/utils/stageTransition.ts](server/src/utils/stageTransition.ts) | Allowed stage transitions |
+| [server/src/utils/priority.ts](server/src/utils/priority.ts) | Ranking, reasons, and next actions |
+| [server/src/services/trackingService.ts](server/src/services/trackingService.ts) | Customer response allowlist |
 | [server/prisma/schema.prisma](server/prisma/schema.prisma) | Orders and audit history |
 | [HANDOFF.md](HANDOFF.md) | TypeScript walkthrough, practice change, and demo outline |
 
-Run `npm run typecheck` for both TypeScript projects and `npm run build` to compile the client and server into `client/dist/` and `server/dist/`. Vitest covers the calendar and transition rules. Supertest exercises the real routes against migrated and seeded temporary databases, including exact sample ranks, stale writes, audit rollback, and the customer response shape.
+`node scripts/test.mjs` runs all tests, both TypeScript checks and builds, and client ESLint. The frontend tests filter behavior with Node?s test runner. Backend Vitest and Supertest cover the real API with migrated temporary databases, including exact sample ranks, stale writes, audit rollback, and the customer response shape.
