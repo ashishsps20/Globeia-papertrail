@@ -1,11 +1,14 @@
 {
-  "name": "@papertrail/server",
+  "name": "papertrail-server",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^22.14.0"
+  },
   "scripts": {
-    "db:generate": "prisma generate",
-    "dev": "node --experimental-strip-types --disable-warning=ExperimentalWarning --watch src/server.ts",
-    "start": "node dist/server/src/server.js",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/src/server.js",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.build.json"
@@ -21,6 +24,7 @@
     "@types/supertest": "7.2.1",
     "prisma": "6.19.3",
     "supertest": "7.2.2",
+    "tsx": "4.20.6",
     "typescript": "5.9.3",
     "vitest": "3.2.7"
   }

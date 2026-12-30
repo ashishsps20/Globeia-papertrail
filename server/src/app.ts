@@ -1,14 +1,10 @@
-import type { PrismaClient } from '@prisma/client'
 import express from 'express'
-import { handleError, noStore } from './middlewares/http.ts'
-import { createApiRouter } from './routes/api.ts'
 
-export function createApp(db: PrismaClient, today: string) {
+export function createApp() {
   const app = express()
   app.disable('x-powered-by')
-  app.use('/api', noStore)
-  app.use(express.json({ limit: '16kb' }))
-  app.use('/api', createApiRouter(db, today))
-  app.use(handleError)
+  app.get('/api/health', (_request, response) => {
+    response.json({ status: 'ok' })
+  })
   return app
 }

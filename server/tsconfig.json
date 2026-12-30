@@ -6,7 +6,7 @@
     "skipLibCheck": true,
     "rewriteRelativeImportExtensions": true,
     "outDir": "dist",
-    "rootDir": ".."
+    "rootDir": "."
   },
-  "include": ["src", "tests", "prisma", "../shared", "vitest.config.ts"]
+  "include": ["src"]
 }
