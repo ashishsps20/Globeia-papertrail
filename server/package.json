@@ -7,11 +7,13 @@
     "node": "^22.14.0"
   },
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "start": "node dist/src/server.js",
+    "dev": "npm run db:setup && tsx watch src/server.ts",
+    "start": "node dist/prisma/prepare.js && node dist/src/server.js",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json",
+    "postinstall": "prisma generate",
+    "db:setup": "tsx prisma/prepare.ts"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",

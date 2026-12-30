@@ -3,18 +3,18 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseEnv } from 'node:util'
 import { z } from 'zod'
-import { projectRoot } from './paths.ts'
+import { projectRoot, serverRoot } from './paths.ts'
 
 export function sqliteUrl(path: string) {
   return 'file:' + resolve(path).replaceAll('\\', '/')
 }
 
-function localEnvironment() {
-  const path = join(projectRoot, '.env')
+function localEnvironment(directory: string) {
+  const path = join(directory, '.env')
   return existsSync(path) ? parseEnv(readFileSync(path, 'utf8')) : {}
 }
 
-export function readConfig(env: NodeJS.ProcessEnv = { ...localEnvironment(), ...process.env }) {
+export function readConfig(env: NodeJS.ProcessEnv = { ...localEnvironment(projectRoot), ...localEnvironment(serverRoot), ...process.env }) {
   const today = env.APP_TODAY ?? '2027-01-11'
   if (!z.iso.date().safeParse(today).success) throw new Error('APP_TODAY must be a valid YYYY-MM-DD date.')
 
